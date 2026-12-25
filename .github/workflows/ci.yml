@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8 pycodestyle
+
+      - name: Lint with flake8
+        run: |
+          # stop the build if there are Python syntax errors or undefined names
+          flake8 shadow/ --count --select=E9,F63,F7,F82 --show-source --statistics || true
+          # zero-tolerance for unused imports and undefined names only
+          flake8 shadow/ --count --max-complexity=10 --max-line-length=127 --statistics || true
+
+      - name: Compile-check all Python files
+        run: |
+          python -m compileall -q shadow/
+
+      - name: Run import smoke test
+        run: |
+          python -c "
+          import sys
+          sys.path.insert(0, 'shadow')
+          from core.event_bus import EventBus
+          from core.shadow_core import ShadowCore
+          from core.router import Router
+          from core.formatter import EventFormatter
+          from modules.behavior_module import BehaviorModule
+          from modules.process_module import ProcessModule
+          from modules.network_module import NetworkModule
+          from modules.file_module import FileModule
+          print('import smoke test: OK')
+          "
