@@ -1,0 +1,5 @@
+L’IA : Deux Rôles Complémentaires
+Rôle	Description	Côté
+Sécurité	Analyse des événements, explications, recommandations	Serveur
+Assistant personnel	Dialogue avec l’utilisateur, recherche de fichiers, aide aux devoirs, etc.	Serveur (avec interface via l’agent)
+L’agent (votre code actuel) devient l’interface entre l’utilisateur et l’IA. Il envoie les requêtes de l’utilisateur au serveur, reçoit les réponses et les affiche via l’avatar (ou une interface de chat). L’IA sur le serveur traite ces requêtes avec un modèle de langage adapté.

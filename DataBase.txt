@@ -1,0 +1,4 @@
+CREATE DATABASE shadow;
+CREATE USER shadow_user WITH PASSWORD 'P@ssw0d';
+GRANT ALL PRIVILEGES ON DATABASE shadow TO shadow_user;
+\q

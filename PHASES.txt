@@ -1,0 +1,293 @@
+Local AI-driven behavioral monitoring engine with reactive avatar interface
+
+Core pillars:
+
+Telemetry collection
+
+Event processing
+
+Risk scoring
+
+Intelligence layer
+
+Presentation layer (CLI + Avatar)
+
+Everything you build must support one of those pillars.
+
+🧱 PHASE 0 — Foundation (Already Achieved)
+✔ What You Have Now
+
+Modular structure
+
+ShadowCore
+
+EventBus
+
+Threaded BehaviorModule
+
+CPU spike detection
+
+In-memory event store
+
+CLI control (start/stop)
+
+This is the minimal viable monitoring engine.
+
+🧩 PHASE 1 — Detection Engine Stabilization
+
+Goal: Make monitoring reliable and realistic.
+
+1. Standardize Event Schema
+
+Every event must follow:
+
+{
+    "id": uuid,
+    "type": str,
+    "severity": str,
+    "source": str,
+    "timestamp": iso,
+    "data": dict
+}
+
+Why?
+So future modules plug in without chaos.
+
+2. Add Multiple Detection Signals
+
+BehaviorModule becomes multi-signal:
+
+CPU spike
+
+Memory spike
+
+Suspicious process names
+
+Long-running high resource usage
+
+Move from single trigger → behavioral analysis.
+
+3. Add Alert Suppression
+
+Add:
+
+Per-PID cooldown
+
+Duplicate detection
+
+Rate limiting
+
+Without this, system becomes noisy.
+
+4. Add Severity System
+
+Define:
+
+INFO
+
+WARNING
+
+HIGH
+
+CRITICAL
+
+Events should not all be equal.
+
+🧠 PHASE 2 — Risk & Correlation Layer
+
+Now Shadow becomes intelligent.
+
+5. Risk Scoring Engine
+
+Create core/risk_engine.py
+
+Each event contributes score:
+
+CPU spike → +20
+Memory spike → +20
+Suspicious name → +40
+
+Aggregate per PID.
+
+Now you detect behavior patterns, not just spikes.
+
+6. Event Correlation
+
+Example:
+
+CPU spike + network activity spike
+within 5 seconds
+= escalate severity
+
+Now you're approaching EDR logic.
+
+💾 PHASE 3 — Persistence Layer
+
+Goal: Historical intelligence.
+
+7. Add SQLite Event Storage
+
+Store:
+
+Event
+
+Score
+
+Timestamp
+
+PID
+
+Process name
+
+Why?
+
+Investigate past behavior
+
+Detect recurring anomalies
+
+Train AI later
+
+8. Query Interface
+
+Commands like:
+
+events last 10
+events critical
+events pid 1234
+
+Now it becomes usable.
+
+🤖 PHASE 4 — AI Layer
+
+Only after detection maturity.
+
+9. Anomaly Detection
+
+Feed:
+
+CPU baseline
+
+Memory baseline
+
+Process behavior frequency
+
+Use statistical anomaly detection first (not LLM).
+
+Example:
+
+If process CPU normally 2% and suddenly 80% → anomaly.
+
+10. LLM Explanation Layer
+
+Not for detection.
+For explanation.
+
+Example:
+
+“Process X shows sustained high CPU and outbound connections. This may indicate crypto-mining behavior.”
+
+LLM interprets structured data.
+
+Not raw system access.
+
+🎭 PHASE 5 — Avatar Integration
+
+Only when core is stable.
+
+Avatar becomes event listener.
+
+Design:
+
+EventBus → AvatarController
+
+Avatar states:
+
+Idle
+
+Monitoring
+
+Warning
+
+Critical
+
+Investigation mode
+
+Animation reacts to severity + score.
+
+Now it becomes visually intelligent.
+
+🧩 PHASE 6 — Configuration & Hardening
+11. Config System
+
+YAML or JSON config:
+
+CPU thresholds
+
+Memory thresholds
+
+Cooldown time
+
+Log level
+
+12. Plugin Architecture
+
+Modules loaded dynamically:
+
+modules/
+    process_module.py
+    network_module.py
+    behavior_module.py
+    file_module.py
+    custom_plugin.py
+
+Core auto-loads modules.
+
+Now system becomes extensible.
+
+📦 PHASE 7 — Packaging
+
+Turn into service/daemon
+
+Add systemd unit
+
+Optional web dashboard
+
+Optional REST API
+
+📊 Clean Final Architecture (Target v1.0)
+main.py
+   ↓
+ShadowCore
+   ├── EventBus
+   ├── RiskEngine
+   ├── StorageEngine
+   ├── ConfigManager
+   ├── BehaviorModule
+   ├── NetworkModule
+   ├── FileModule
+   └── AvatarController
+
+Everything event-driven.
+Everything modular.
+
+🚦 Where You Are Now
+
+You are here:
+
+[FOUNDATION BUILT]
+        ↓
+[Detection Stabilization]
+
+You should not jump to AI yet.
+
+Stabilize detection first.
+
+🛣 Recommended Immediate Path (Next 3 Steps Only)
+
+Standardize event schema
+
+Add memory spike detection
+
+Add per-PID cooldown logic
+
+That will move you from toy → structured monitoring engine.

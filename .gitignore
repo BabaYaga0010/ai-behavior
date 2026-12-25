@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+__pypackages__/
+*.egg-info/
+.installed.cfg
+*.egg
+venv/
+.venv/
+env/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Environment / secrets (never commit real keys)
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+shadow/monitor
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
