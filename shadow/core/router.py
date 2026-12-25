@@ -33,6 +33,16 @@ class Router:
 
         module_name = tokens[0]
 
+        # MONITOR commands operate on core.behavior, not a registry module
+        if module_name == "monitor":
+            if len(tokens) > 1 and tokens[1] == "cpu":
+                self.core.start_behavior()
+                return {"type": "monitor_start"}
+            if len(tokens) > 1 and tokens[1] == "stop":
+                self.core.stop_behavior()
+                return {"type": "monitor_stop"}
+            return {"error": "Unknown command"}
+
         if module_name not in self.registry:
             return {"error": "Unknown command"}
 
@@ -51,17 +61,5 @@ class Router:
                 "type": "network_list",
                 "data": module.list_connections()
             }
-
-        # MONITOR
-
-        if module_name == "monitor" and len(tokens) > 1:
-            
-            if tokens[1] == "cpu":
-                self.core.start_behavior()
-                return {"type": "monitor_start"}
-
-            if tokens[1] == "stop":
-                self.core.stop_behavior()
-                return {"type": "monitor_stop"}
 
         return {"error": "Unknown command"}
